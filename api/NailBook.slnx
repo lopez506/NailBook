@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NailBook.Api/NailBook.Api.csproj" />
+    <Project Path="src/NailBook.Application/NailBook.Application.csproj" />
+    <Project Path="src/NailBook.Domain/NailBook.Domain.csproj" />
+    <Project Path="src/NailBook.Infrastructure/NailBook.Infrastructure.csproj" />
+  </Folder>
+</Solution>
