@@ -37,4 +37,4 @@ dotnet_naming_rule.private_fields_underscore.style = underscore_camel_case
 dotnet_naming_rule.private_fields_underscore.severity = warning
 
 [*.{csproj,props,targets}]
-indent_size = 
+indent_size = 2
