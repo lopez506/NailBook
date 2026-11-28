@@ -1,6 +1,6 @@
 # NailBook — Convenciones de código y Git
 
-Estado: **aprobado** el 20 nov 2026 (salvo la sección de nombres, que son valores por defecto ajustables). Actualizado el 25 nov 2026: repositorio **público** y reglas de qué se publica. Actualizado el 27 nov 2026: se alinea con las copias públicas de `docs/` y se anota lo aprendido en la Fase 0. Este documento es la referencia para el chat de Código y para cualquier chat nuevo.
+Estado: **aprobado** el 20 nov 2026 (salvo la sección de nombres, que son valores por defecto ajustables). Actualizado el 25 nov 2026: repositorio **público** y reglas de qué se publica. Actualizado el 27 nov 2026: se alinea con las copias públicas de `docs/` y se anota lo aprendido en la Fase 0. Actualizado el 28 nov 2026: cuántos Pull Requests y para qué sirven. Este documento es la referencia para el chat de Código y para cualquier chat nuevo.
 
 ## Idioma
 - **Código en inglés**: variables, funciones, componentes, carpetas, tablas, endpoints y mensajes de commit.
@@ -55,10 +55,11 @@ Reglas para que no se multipliquen las ramas:
 - **Permanentes: solo 2** (`main` y `dev`). De trabajo: normalmente 1 abierta a la vez, máximo 2 o 3. En GitHub se ven de 3 a 5 ramas.
 - **Solo dos prefijos de uso normal:** `feature/` y `fix/` (más `hotfix/` en emergencias).
 - **Una rama por tarea terminada**, no por idea ni por commit (por ejemplo `feature/availability-calculator`). En todo el proyecto se crearán unas 40 a 60, todas borradas al integrarse.
-- **Se borra al integrar** (activar en GitHub el borrado automático de ramas integradas).
+- **Se borra al integrar** (activar en GitHub el borrado automático de ramas integradas). La copia local se borra con `git branch -d`.
 - **Cambios mínimos** (una errata, un ajuste en `docs/`) pueden ir directo a `dev` sin rama.
 - Nombres de rama en minúsculas con guiones (`feature/booking-hold-endpoint`).
 - **Excepción única, ya usada en la Fase 0:** el primer commit fue directo a `main` para que existieran `main` y `dev`. Desde entonces todo entra por `dev`.
+- **Respaldo:** una rama de trabajo se puede subir a GitHub (`git push`) aunque todavía no tenga Pull Request, para no tener trabajo solo en un equipo.
 
 ## Commits
 Formato Conventional Commits, en inglés, en imperativo y de máximo 72 caracteres en la primera línea:
@@ -77,6 +78,15 @@ Commits pequeños y frecuentes. Los commits se firman con el **correo noreply de
 - Para integrarse deben pasar las revisiones automáticas.
 - `feature/` y `fix/` hacia `dev`: **squash merge** (un commit limpio por tarea).
 - `dev` hacia `main`: **merge commit** (se conserva el historial de la entrega) y se crea la etiqueta de versión.
+
+### Para qué sirven (trabajando solo)
+No son para que alguien revise el código. Sirven para: (1) que la CI revise antes de integrar, porque los rulesets exigen revisiones de estado y eso solo se puede con un PR; (2) pasar la lista de amenazas de `06-seguridad` (parte 7 C) como punto de control; (3) dejar un historial limpio en `dev` con la descripción de qué cambió y cómo se probó; (4) mostrar cómo se trabaja en un repositorio público y disparar los despliegues. Mientras no exista la CI (Etapa 6 de la Fase 1), el PR da solo los puntos 2, 3 y 4.
+
+### Cuántos Pull Requests
+- **Un PR por funcionalidad terminada.** Puede abarcar una o varias etapas del roadmap si juntas forman algo que funciona y se puede probar de punta a punta. No se mide por número de etapas.
+- **Si el PR crece demasiado, se parte.** Señales: más de una o dos sesiones de trabajo, o muchos archivos de lógica propia. Los archivos generados (por ejemplo las migraciones de EF Core) no cuentan.
+- **Una etapa sin código propio** (crear cuentas, verificar planes) no lleva PR. Si deja archivos, entran en el PR de la etapa más cercana.
+- **Antes del primer PR** del proyecto debe existir la plantilla de PR con la lista de amenazas de `06-seguridad` (parte 7 C). Es un cambio mínimo y va directo a `dev`.
 
 ## Versiones
 - Versionado semántico (`v0.1.0`, `v0.2.0`...), `0.x` hasta la primera entrega pública.
@@ -108,7 +118,7 @@ La versión vigente está en `09-chat-codigo`. Resumen:
 - **Fabián escribe el código** siguiendo indicaciones. No se usa Claude Code.
 - Se entrega el **código completo** de cada archivo, nunca fragmentos sueltos ni zips (archivos individuales).
 - Explicación breve de qué se hizo y por qué.
-- **Una etapa a la vez**, esperando confirmación antes de seguir.
+- **Un solo paso por mensaje**, esperando confirmación antes de seguir.
 - Antes de cada paso se indica **la carpeta exacta** donde se está trabajando.
 - Si aparece un error, se explica la causa.
 - Se indica cuándo hacer cada commit y con qué mensaje.
